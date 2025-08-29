@@ -1,6 +1,6 @@
 import streamlit as st
 import pandas as pd
-import matplotlib.pyplot as plt
+import plotly.express as px
 
 st.set_page_config(page_title="Import Inputs", page_icon="📂", layout="wide")
 
@@ -109,14 +109,13 @@ chart_data = (
 chart_data = chart_data.stack().reset_index()
 chart_data.columns = ["UWY", "UWM", "Reserving Class Code", "Cumulative GGWP"]
 
-fig, ax = plt.subplots()
-for (code, data), color in zip(
-    chart_data.groupby("Reserving Class Code"), plt.rcParams["axes.prop_cycle"]
-):
-    ax.plot(data["UWM"], data["Cumulative GGWP"], label=code, color=color["color"])
 
-ax.set_xlabel("UWM")
-ax.set_ylabel("Cumulative GGWP")
-ax.legend()
+fig = px.line(
+    chart_data,
+    x="UWM",
+    y="Cumulative GGWP",
+    color="Reserving Class Code",
+    title="Cumulative GGWP by UWM and Reserving Class Code",
+)
 
-st.pyplot(fig)
+st.plotly_chart(fig)
